@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibraryOS – Library Management System</title>
+  <meta name="description" content="A fully featured Library Management System with CRUD operations for books, members, and loans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Sidebar ──────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">📚</div>
+      <div class="brand-text">
+        <span class="brand-name">LibraryOS</span>
+        <span class="brand-sub">Management System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <span class="nav-icon">🏠</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="books" id="nav-books">
+        <span class="nav-icon">📖</span>
+        <span>Books</span>
+      </button>
+      <button class="nav-item" data-page="members" id="nav-members">
+        <span class="nav-icon">👥</span>
+        <span>Members</span>
+      </button>
+      <button class="nav-item" data-page="loans" id="nav-loans">
+        <span class="nav-icon">🔄</span>
+        <span>Loans</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-text">PUSL2021 Referral C1</div>
+    </div>
+  </aside>
+
+  <!-- ── Main ─────────────────────────────────────────────────── -->
+  <main class="main" id="main">
+
+    <!-- ── Header ── -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="topbar-time"></div>
+      </div>
+    </header>
+
+    <!-- ── Toast ── -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ════════════════════════════════════════════════════
+         PAGE: DASHBOARD
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page active" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card stat-books">
+          <div class="stat-icon">📖</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total-books">–</div>
+            <div class="stat-label">Total Books</div>
+          </div>
+        </div>
+        <div class="stat-card stat-members">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total-members">–</div>
+            <div class="stat-label">Total Members</div>
+          </div>
+        </div>
+        <div class="stat-card stat-active">
+          <div class="stat-icon">🔄</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-active-loans">–</div>
+            <div class="stat-label">Active Loans</div>
+          </div>
+        </div>
+        <div class="stat-card stat-overdue">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-overdue-loans">–</div>
+            <div class="stat-label">Overdue Loans</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Recent Loan Activity</h2>
+      </div>
+      <div class="table-card">
+        <table class="data-table" id="dashboard-loans-table">
+          <thead>
+            <tr>
+              <th>Loan #</th>
+              <th>Book Title</th>
+              <th>Member</th>
+              <th>Issued</th>
+              <th>Due Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="dashboard-loans-body">
+            <tr><td colspan="6" class="loading-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         PAGE: BOOKS
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page" id="page-books">
+      <div class="section-header">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="books-search" class="search-input" placeholder="Search books by title, author, ISBN, genre…" />
+        </div>
+        <button class="btn btn-primary" id="btn-add-book">+ Add Book</button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table" id="books-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>ISBN</th>
+              <th>Genre</th>
+              <th>Total</th>
+              <th>Available</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="books-body">
+            <tr><td colspan="8" class="loading-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         PAGE: MEMBERS
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page" id="page-members">
+      <div class="section-header">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="members-search" class="search-input" placeholder="Search members by name, email, phone…" />
+        </div>
+        <button class="btn btn-primary" id="btn-add-member">+ Add Member</button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table" id="members-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Joined</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="members-body">
+            <tr><td colspan="7" class="loading-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════
+         PAGE: LOANS
+    ═══════════════════════════════════════════════════════ -->
+    <section class="page" id="page-loans">
+      <div class="section-header">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-status="">All</button>
+          <button class="filter-tab" data-status="active">Active</button>
+          <button class="filter-tab" data-status="overdue">Overdue</button>
+          <button class="filter-tab" data-status="returned">Returned</button>
+        </div>
+        <button class="btn btn-primary" id="btn-issue-loan">+ Issue Book</button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table" id="loans-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Book</th>
+              <th>Member</th>
+              <th>Issued</th>
+              <th>Due Date</th>
+              <th>Returned</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="loans-body">
+            <tr><td colspan="8" class="loading-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════════════════
+       MODALS
+  ═══════════════════════════════════════════════════════ -->
+
+  <!-- Book Modal -->
+  <div class="modal-overlay" id="modal-book">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-book-title">Add Book</h3>
+        <button class="modal-close" data-close="modal-book">✕</button>
+      </div>
+      <form id="form-book" class="modal-form">
+        <input type="hidden" id="book-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-title">Title <span class="required">*</span></label>
+            <input type="text" id="book-title" class="form-input" required placeholder="Enter book title" />
+          </div>
+          <div class="form-group">
+            <label for="book-author">Author <span class="required">*</span></label>
+            <input type="text" id="book-author" class="form-input" required placeholder="Enter author name" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="book-isbn">ISBN</label>
+            <input type="text" id="book-isbn" class="form-input" placeholder="e.g. 9780132350884" />
+          </div>
+          <div class="form-group">
+            <label for="book-genre">Genre</label>
+            <input type="text" id="book-genre" class="form-input" placeholder="e.g. Fiction, Technology" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="book-qty">Quantity in Library</label>
+          <input type="number" id="book-qty" class="form-input" min="1" value="1" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modal-book">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-book">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Member Modal -->
+  <div class="modal-overlay" id="modal-member">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-member-title">Add Member</h3>
+        <button class="modal-close" data-close="modal-member">✕</button>
+      </div>
+      <form id="form-member" class="modal-form">
+        <input type="hidden" id="member-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="member-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="member-name" class="form-input" required placeholder="Enter full name" />
+          </div>
+          <div class="form-group">
+            <label for="member-email">Email <span class="required">*</span></label>
+            <input type="email" id="member-email" class="form-input" required placeholder="email@example.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="member-phone">Phone</label>
+            <input type="text" id="member-phone" class="form-input" placeholder="07X XXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="member-address">Address</label>
+            <input type="text" id="member-address" class="form-input" placeholder="Street, City" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modal-member">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-member">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loan Modal -->
+  <div class="modal-overlay" id="modal-loan">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Issue Book to Member</h3>
+        <button class="modal-close" data-close="modal-loan">✕</button>
+      </div>
+      <form id="form-loan" class="modal-form">
+        <div class="form-group">
+          <label for="loan-book-id">Select Book <span class="required">*</span></label>
+          <select id="loan-book-id" class="form-input" required></select>
+        </div>
+        <div class="form-group">
+          <label for="loan-member-id">Select Member <span class="required">*</span></label>
+          <select id="loan-member-id" class="form-input" required></select>
+        </div>
+        <div class="form-group">
+          <label for="loan-due-date">Due Date <span class="required">*</span></label>
+          <input type="date" id="loan-due-date" class="form-input" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modal-loan">Cancel</button>
+          <button type="submit" class="btn btn-primary">Issue Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="modal-confirm">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Confirm Delete</h3>
+        <button class="modal-close" data-close="modal-confirm">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">Are you sure you want to delete this record? This action cannot be undone.</p>
+      </div>
+      <div class="modal-actions" style="padding: 0 1.5rem 1.5rem;">
+        <button class="btn btn-ghost" data-close="modal-confirm">Cancel</button>
+        <button class="btn btn-danger" id="btn-confirm-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
